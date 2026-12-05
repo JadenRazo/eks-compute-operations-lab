@@ -1,0 +1,2 @@
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the GetObject operation: User: arn:aws:sts::919651863281:assumed-role/eks-lab-terraform-state/state-restore-drill is not authorized to perform: s3:GetObjectVersion on resource: "arn:aws:s3:::eks-compute-lab-tfstate-919651863281-us-east-1/network/terraform.tfstate" because no identity-based policy allows the s3:GetObjectVersion action

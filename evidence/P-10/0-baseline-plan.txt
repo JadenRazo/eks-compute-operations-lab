@@ -1,0 +1,19 @@
+aws_vpc.lab: Refreshing state... [id=vpc-0cc13129c2e0c7337]
+aws_internet_gateway.lab: Refreshing state... [id=igw-03622dcc3991f09e4]
+aws_subnet.public_b: Refreshing state... [id=subnet-024db7d8c0e61639e]
+aws_route_table.private_a: Refreshing state... [id=rtb-03586c53e86c4908f]
+aws_route_table.public: Refreshing state... [id=rtb-009dbfac70d814848]
+aws_subnet.public_a: Refreshing state... [id=subnet-0f227d028bf0cbf3f]
+aws_subnet.private_b: Refreshing state... [id=subnet-09ed91cd610169615]
+aws_route_table.private_b: Refreshing state... [id=rtb-0c015ca22a0db2445]
+aws_subnet.private_a: Refreshing state... [id=subnet-0426017a260f857cf]
+aws_route_table_association.private_b: Refreshing state... [id=rtbassoc-0c9459e653172f9a0]
+aws_route_table_association.private_a: Refreshing state... [id=rtbassoc-0256d85584f71b576]
+aws_route_table_association.public_a: Refreshing state... [id=rtbassoc-0beadc36a39c7b4a4]
+aws_route.public_internet: Refreshing state... [id=r-rtb-009dbfac70d8148481080289494]
+aws_route_table_association.public_b: Refreshing state... [id=rtbassoc-0939bd2b6e513bffe]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

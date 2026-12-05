@@ -1,0 +1,2 @@
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectVersions operation: User: arn:aws:sts::919651863281:assumed-role/eks-lab-terraform-state/state-restore-drill is not authorized to perform: s3:ListBucketVersions on resource: "arn:aws:s3:::eks-compute-lab-tfstate-919651863281-us-east-1" because no identity-based policy allows the s3:ListBucketVersions action

@@ -1,0 +1,3 @@
+(full plan text kept private; it lists every imported attribute)
+import lines: 14
+Plan: 14 to import, 0 to add, 0 to change, 0 to destroy.

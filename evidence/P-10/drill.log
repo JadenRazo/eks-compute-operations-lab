@@ -1,0 +1,23 @@
+04:11:43  == 0. Baseline
+04:11:46  good version id : qaOingphY80elwcX_ODDTNVWAWYeYyY0
+04:11:46  good sha256     : 260b38d8bb1d40fc1e4f5203224d89cf2bed20dfd12ec01953ef9e1a6d3fe376
+04:11:46  good state      : {"serial":1,"lineage":"97475f7e-2843-b0bd-db1a-cd753d103e78","terraform_version":"1.15.7","resources":14}
+04:11:52  baseline plan exit=0 (5.7s)  [0 = no changes]
+04:11:52  == 1. Can the scoped backend role restore a version by itself?
+04:11:56  list-object-versions as backend role: exit=254 (AccessDenied)
+04:11:56  get-object --version-id as backend role: exit=254 (AccessDenied)
+04:11:56  == 2. Scenario A: state object replaced with unparseable content
+04:12:00  damaged version id: nXCHqF1mLznA9YIhRxJCUyN2SkT1vdAb
+04:12:01  plan exit=1, detected after 4.3s: Error: Unsupported state file format
+04:12:02  restored by copy, new version id: L8T85JUa165kV3Z2mfxEZVURrcv5.6u. (1.2s)
+04:12:09  plan after restore exit=0 (5.6s)
+04:12:09  == 3. Scenario B: valid state with the same lineage but no resources
+04:12:12  damaged version id: 6C37xCe60S9hFAb416B46n7FSA2xMwai
+04:12:18  plan exit=2, detected after 9.5s: Plan: 14 to import, 0 to add, 0 to change, 0 to destroy.
+04:12:19  restored by copy, new version id: 9pR6D_vmRo6AYIQMooC6RAiikaFmnpXj (1.2s)
+04:12:26  plan after restore exit=0 (5.8s)
+04:12:26  == 4. Final state
+04:12:27  current version id: 9pR6D_vmRo6AYIQMooC6RAiikaFmnpXj
+04:12:29  current sha256    : 260b38d8bb1d40fc1e4f5203224d89cf2bed20dfd12ec01953ef9e1a6d3fe376  (baseline 260b38d8bb1d40fc1e4f5203224d89cf2bed20dfd12ec01953ef9e1a6d3fe376)
+04:12:30  versions retained : 19 (none deleted)
+04:12:30  RESULT: PASS
