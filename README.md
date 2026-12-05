@@ -66,12 +66,13 @@ The clusters ran in separate phases and were later deleted. The deployment diagr
 - [Fargate workload access](docs/audits/fargate-workload-access.md): allowed reads, denied operations, and execution-role separation.
 - [Terraform state protection](docs/audits/terraform-state-protection.md): S3 migration and lock contention.
 - [Terraform backend access](docs/audits/terraform-backend-access.md): state and lock-object permission simulations.
+- [Terraform state restore drill](docs/audits/terraform-state-restore.md): deliberate state damage, restore from an S3 version, and the recovery procedure.
 
 ## Current state and limits
 
 Both lab clusters, the NAT gateway, and its Elastic IP were removed. The network, versioned S3 state bucket, and backend IAM resources remain under Terraform management.
 
-The OpsBox provisioning role still has `AdministratorAccess`. State-version restoration remains untested, and bootstrap manages the bucket holding its own state. These are documented limits of this independent lab.
+The OpsBox provisioning role still has `AdministratorAccess`. Restoring an earlier state version was rehearsed for the network root only, by an identity stronger than the backend role, and bootstrap manages the bucket holding its own state. These are documented limits of this independent lab.
 
 Cost attribution across all lab and shared-account resources was not completed, so this project makes no actual-spend or savings claim. **$20 was a budget target, not verified spend.** One zonal NAT gateway was a deliberate lab cost/availability tradeoff. A recorded walkthrough has not been produced; the linked incident and audit reports provide a written tour.
 

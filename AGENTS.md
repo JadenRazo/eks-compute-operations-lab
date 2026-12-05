@@ -20,7 +20,7 @@ provisioning. Kubernetes changes route through `kubernetes/base/`,
   manages the bucket holding its own state; never destroy or migrate it as
   routine cleanup. Keep state, saved plans and raw inventories private.
 - Preserve the limits: the provisioning role retained administrator access,
-  state-version restoration was untested, and a no-change import plan proved
+  state-version restoration was rehearsed for the network root only, and a no-change import plan proved
   only that root's managed attributes. Do not imply least privilege or tested
   recovery from those plans.
 - Keep image pins, restricted workload identities, reader RBAC, health probes
