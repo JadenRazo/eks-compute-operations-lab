@@ -23,3 +23,7 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 *.tfplan
+
+# Local AI-tool files
+CLAUDE.md
+.claude/
