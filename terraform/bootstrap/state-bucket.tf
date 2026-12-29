@@ -1,5 +1,5 @@
 locals {
-  state_bucket_name = "eks-compute-lab-tfstate-919651863281-us-east-1"
+  state_bucket_name = "eks-compute-lab-tfstate-${var.aws_account_id}-us-east-1"
 }
 
 resource "aws_s3_bucket" "state" {

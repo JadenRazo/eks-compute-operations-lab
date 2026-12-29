@@ -26,7 +26,7 @@ vpc:
     publicAccess: true
     privateAccess: true
   publicAccessCIDRs:
-    - 174.129.211.253/32
+    - 203.0.113.10/32 # example: use the address of your own operations host
 
 iam:
   withOIDC: true

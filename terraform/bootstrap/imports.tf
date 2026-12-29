@@ -35,10 +35,10 @@ import {
 
 import {
   to = aws_iam_policy.network_state
-  id = "arn:aws:iam::919651863281:policy/eks-lab-terraform-network-state"
+  id = "arn:aws:iam::${var.aws_account_id}:policy/eks-lab-terraform-network-state"
 }
 
 import {
   to = aws_iam_role_policy_attachment.network_state
-  id = "eks-lab-terraform-state/arn:aws:iam::919651863281:policy/eks-lab-terraform-network-state"
+  id = "eks-lab-terraform-state/arn:aws:iam::${var.aws_account_id}:policy/eks-lab-terraform-network-state"
 }

@@ -3,6 +3,6 @@ provider "aws" {
 
 
   allowed_account_ids = [
-    "919651863281"
+    var.aws_account_id
   ]
 }

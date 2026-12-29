@@ -30,6 +30,13 @@ I first built the network, bucket, and IAM configuration through the AWS console
 
 Configuration and provider lock files are committed. State, saved plans, and raw inventories remain private.
 
+The account number, the operator role and the state bucket name are settings, not code. Each root has a `terraform.tfvars.example` and a `backend.hcl.example`. The real files, `terraform.tfvars` and `backend.hcl`, stay out of Git:
+
+```bash
+terraform init -backend-config=backend.hcl
+terraform plan
+```
+
 ## State and access design
 
 Both roots use separate keys and lock objects in one versioned S3 bucket. Bucket controls include AES256 encryption, blocked SSE-C uploads, Block Public Access, bucket-owner-enforced ownership, and HTTPS-only access.
