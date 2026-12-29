@@ -1,0 +1,6 @@
+bucket = "eks-compute-lab-tfstate-123456789012-us-east-1"
+
+assume_role = {
+  role_arn     = "arn:aws:iam::123456789012:role/eks-lab-terraform-state"
+  session_name = "terraform-network-state"
+}

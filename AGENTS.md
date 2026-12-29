@@ -19,6 +19,9 @@ provisioning. Kubernetes changes route through `kubernetes/base/`,
   backend's assumed role differs from bootstrap/provider authority. Bootstrap
   manages the bucket holding its own state; never destroy or migrate it as
   routine cleanup. Keep state, saved plans and raw inventories private.
+- Never commit a real account number, address or bucket name. They belong in
+  the ignored `terraform.tfvars` and `backend.hcl` of each root; examples use
+  `123456789012` and `203.0.113.10`.
 - Preserve the limits: the provisioning role retained administrator access,
   state-version restoration was untested, and a no-change import plan proved
   only that root's managed attributes. Do not imply least privilege or tested

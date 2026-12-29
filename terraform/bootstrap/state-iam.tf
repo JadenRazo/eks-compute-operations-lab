@@ -12,7 +12,7 @@ resource "aws_iam_role" "terraform_state" {
         Effect = "Allow"
 
         Principal = {
-          AWS = "arn:aws:iam::919651863281:role/raizhost-opsbox-919"
+          AWS = "arn:aws:iam::${var.aws_account_id}:role/${var.operator_role_name}"
         }
 
         Action = "sts:AssumeRole"

@@ -9,13 +9,12 @@ terraform {
   }
 
 
+  # The bucket name and the account come from backend.hcl, which stays out of the repository.
   backend "s3" {
-    bucket              = "eks-compute-lab-tfstate-919651863281-us-east-1"
-    key                 = "bootstrap/terraform.tfstate"
-    region              = "us-east-1"
-    encrypt             = true
-    use_lockfile        = true
-    allowed_account_ids = ["919651863281"]
+    key          = "bootstrap/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
   }
 }
 

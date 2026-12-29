@@ -22,6 +22,7 @@ crash.*.log
 *.tfstate*
 *.tfvars
 *.tfvars.json
+backend.hcl
 *.tfplan
 
 # Local AI-tool files

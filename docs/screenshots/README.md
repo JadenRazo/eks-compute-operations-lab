@@ -1,6 +1,6 @@
 # Screenshot evidence
 
-Selected console views and terminal captures from the lab. Start with these three case studies:
+Selected console views and terminal captures from the lab. Gray boxes cover account numbers. Start with these three case studies:
 
 - **Diagnose a Service failure:** [healthy Pods but no endpoints](11-service-selector-failure.png) → [restored selector and requests](12-service-selector-recovered.png). [Read the incident](../incidents/INC-002-service-selector-mismatch.md).
 - **Narrow workload permissions:** [excess read access](17-workload-excess-access.png) → [required read preserved; other operations denied](18-workload-least-privilege.png). [Read the audit](../audits/workload-s3-access.md).

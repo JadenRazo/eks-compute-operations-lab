@@ -109,10 +109,10 @@ The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks 
 <details>
 <summary>Reproduction prerequisites</summary>
 
-- Replace account IDs, resource IDs, role ARNs, and the EKS endpoint allowlist.
+- Replace the example account number and address, the resource IDs, and the EKS endpoint allowlist.
 - Restore private-subnet egress before rebuilding either cluster.
 - Update cluster-specific OIDC trust and the maintenance observer's worker selector.
-- Supply existing backend buckets and authorized credentials before initializing the committed S3 backends.
+- Copy `terraform.tfvars.example` to `terraform.tfvars` and `backend.hcl.example` to `backend.hcl` in each Terraform root, fill in your values, and run `terraform init -backend-config=backend.hcl` with authorized credentials.
 - Review Terraform plans and cleanup ownership, including the retained state bucket.
 
 </details>
