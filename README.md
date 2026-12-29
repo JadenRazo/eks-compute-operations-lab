@@ -2,7 +2,7 @@
 
 One small Kubernetes app, run first on Amazon EKS with EC2 workers and then on EKS with Fargate. I broke it on purpose, repaired it, tested who can reach what, and moved the network that I had built by hand into Terraform.
 
-[![Four failures caused on purpose, with the clue and the repair for each](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/incidents.png)](docs/diagrams/incidents.svg)
+[![Four failures caused on purpose, with the clue and the repair for each](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@483f711ee9c04b6a07621d76df0816347d4e8cee/docs/diagrams/incidents.png)](docs/diagrams/incidents.svg)
 
 ## At a glance
 
@@ -15,7 +15,7 @@ Short on time? Read the [Service incident](docs/incidents/INC-002-service-select
 
 ## Architecture
 
-[![The EC2 phase and the Fargate phase inside one VPC, with subnets, workers and outbound traffic](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
+[![The EC2 phase and the Fargate phase inside one VPC, with subnets, workers and outbound traffic](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@483f711ee9c04b6a07621d76df0816347d4e8cee/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
 The two clusters ran one after the other in the same network. The picture shows both phases as they were.
 
@@ -54,7 +54,7 @@ The reports say which facts come from a screenshot, a saved log or a summary. Th
 
 ## Who can do what
 
-[![A pod and an operator, each with one allowed action and two refused ones](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/access.png)](docs/diagrams/access.svg)
+[![A pod and an operator, each with one allowed action and two refused ones](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@483f711ee9c04b6a07621d76df0816347d4e8cee/docs/diagrams/access.png)](docs/diagrams/access.svg)
 
 1. The audit pod gets a short-lived IAM role through its service account. No AWS key is stored in the cluster.
 2. The first test showed that the pod on EC2 could also read a folder it did not need. I removed that right and [ran the tests again](docs/audits/workload-s3-access.md): the needed read still worked, the other read was refused.
@@ -63,7 +63,7 @@ The reports say which facts come from a screenshot, a saved log or a summary. Th
 
 ## From the console to Terraform
 
-[![Five adoption steps, and the roles that reach the two Terraform state files](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/terraform-state.png)](docs/diagrams/terraform-state.svg)
+[![Five adoption steps, and the roles that reach the two Terraform state files](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@483f711ee9c04b6a07621d76df0816347d4e8cee/docs/diagrams/terraform-state.png)](docs/diagrams/terraform-state.svg)
 
 I built the network, the state bucket and its access in the AWS console first. Then I wrote matching Terraform code and imported 23 resources in small groups. After each import, a fresh plan reported no changes. That proves agreement for the imported resources, not for the whole account.
 
