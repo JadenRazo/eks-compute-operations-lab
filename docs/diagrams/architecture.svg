@@ -30,9 +30,9 @@
     </g>
 </svg>
 <text x="84" y="133" font-size="16" font-weight="700" fill="#242f3e" text-anchor="start">AWS Cloud</text>
-<rect x="230" y="146" width="1078" height="930" rx="6" fill="#fbfdfd" stroke="#00a4a6" stroke-width="2" stroke-dasharray="8 5">
+<rect x="54" y="146" width="1254" height="930" rx="6" fill="#fbfdfd" stroke="#00a4a6" stroke-width="2" stroke-dasharray="8 5">
 </rect>
-<svg x="230" y="146" width="32" height="32" viewBox="0 0 40 40" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
+<svg x="54" y="146" width="32" height="32" viewBox="0 0 40 40" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
 <g id="i2-Icon-Architecture-Group/32/Region_32" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <rect id="i2-Rectangle" fill="#00A4A6" x="0" y="0" width="40" height="40">
 </rect>
@@ -40,7 +40,7 @@
 </path>
     </g>
 </svg>
-<text x="274" y="171" font-size="16" font-weight="700" fill="#007a7c" text-anchor="start">Region us-east-1</text>
+<text x="98" y="171" font-size="16" font-weight="700" fill="#007a7c" text-anchor="start">Region us-east-1</text>
 <rect x="250" y="188" width="1040" height="870" rx="6" fill="#ffffff" stroke="#8c4fff" stroke-width="2">
 </rect>
 <svg x="250" y="188" width="32" height="32" viewBox="0 0 40 40" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
@@ -60,7 +60,7 @@
 </path>
 </svg>
 <text x="316" y="275" font-size="16" font-weight="700" fill="#2456c0" text-anchor="start">Phase 1: EKS with EC2 workers</text>
-<text x="316" y="295" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">two t3.medium workers in a managed node group</text>
+<text x="316" y="295" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">two t3.medium workers in a managed node group. Spreading the pods is preferred, not enforced</text>
 <rect x="1171" y="262" width="83" height="28" rx="6" fill="#fff" stroke="#326ce5" stroke-width="1.5">
 </rect>
 <text x="1212.5" y="281" font-size="14.5" font-weight="700" fill="#2456c0" text-anchor="middle">Deleted</text>
@@ -182,7 +182,7 @@
 </path>
     </g>
 </svg>
-<text x="1434" y="697" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="middle">Public registry</text>
+<text x="1434" y="697" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="middle">Amazon ECR Public</text>
 <text x="1434" y="716" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="middle">pinned images</text>
 <rect x="292" y="383" width="204" height="96" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
 </rect>
@@ -402,6 +402,16 @@
 <text x="1343" y="878" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Tested in phase 2</text>
 <text x="1343" y="899" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Unmatched pod label</text>
 <text x="1343" y="918" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">S3 access of a pod</text>
+<g>
+<rect x="162.0" y="397.0" width="70.0" height="18.0" fill="#fbfdfd">
+</rect>
+<text x="197" y="410" font-size="14.5" font-weight="700" fill="#66727f" text-anchor="middle">EKS API</text>
+</g>
+<g>
+<rect x="162.0" y="883.0" width="70.0" height="18.0" fill="#fbfdfd">
+</rect>
+<text x="197" y="896" font-size="14.5" font-weight="700" fill="#66727f" text-anchor="middle">EKS API</text>
+</g>
 <path d="M40 1140H86" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
 </path>
 <text x="98" y="1145" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Requests to the app</text>

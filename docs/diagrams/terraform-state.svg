@@ -133,8 +133,8 @@
     </g>
 </svg>
 <text x="672" y="690" font-size="16.5" font-weight="700" fill="#1b2430" text-anchor="start">Role of the host</text>
-<text x="672" y="711" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">still an administrator,</text>
-<text x="672" y="730" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">a known limit of this lab</text>
+<text x="672" y="711" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">still an administrator, so it can</text>
+<text x="672" y="730" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">also reach the network state</text>
 <rect x="1080" y="488" width="440" height="110" rx="6" fill="#ffffff" stroke="#8a97a5" stroke-width="1.6">
 </rect>
 <svg x="1092" y="524" width="38" height="38" viewBox="0 0 48 48" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000">
