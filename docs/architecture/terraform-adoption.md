@@ -4,6 +4,8 @@
 
 I first built the network, bucket, and IAM configuration through the AWS console. Writing the Terraform manually required matching the live configuration and deciding what each root should own. EKS cluster provisioning remained with eksctl.
 
+[![Five adoption steps, and the roles that reach the two Terraform state files](../diagrams/terraform-state.png)](../diagrams/terraform-state.svg)
+
 ## Ownership
 
 | Root | Managed scope | State key |
@@ -34,7 +36,7 @@ Both roots use separate keys and lock objects in one versioned S3 bucket. Bucket
 
 The network backend assumes a dedicated state role. Bootstrap administration and both AWS providers use the OpsBox role, which retains `AdministratorAccess`.
 
-[Ownership diagram](../diagrams/terraform-state-architecture.svg) · [state protection](../audits/terraform-state-protection.md) · [backend permission audit](../audits/terraform-backend-access.md)
+[Adoption and state access picture](../diagrams/terraform-state.svg) · [state protection](../audits/terraform-state-protection.md) · [backend permission audit](../audits/terraform-backend-access.md)
 
 ## Lifecycle and lesson
 

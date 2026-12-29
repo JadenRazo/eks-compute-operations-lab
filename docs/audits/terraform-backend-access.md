@@ -21,7 +21,7 @@ These were simulations; they did not delete or overwrite S3 objects. The live no
 
 **The OpsBox still has `AdministratorAccess`.** The AWS provider uses that identity, and it retains direct administrative access outside the narrower backend session.
 
-The backend role can overwrite state through `PutObject`. Versioning supports recovery, but restoration has not been tested. Policy simulation also does not cover every possible effective-access path.
+The backend role can overwrite state through `PutObject`. Versioning supports recovery; [Terraform state protection](terraform-state-protection.md) says what has been tested. Policy simulation also does not cover every possible effective-access path.
 
 ## Operational lesson
 

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 950" width="1600" height="950" font-family="Arial, 'Liberation Sans', Helvetica, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Four failures, caused on purpose and repaired</title>
+<desc id="d">Four incident exercises in four lanes. A failed health check during a release, a Service that selected no pods, a worker drain slowed by a disruption budget, and a pod label no Fargate profile accepted. Each lane shows what was broken, what it looked like, the clue that explained it and the repair.</desc>
+<defs>
+<marker id="m-request" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+<path d="M0 0L10 5L0 10z" fill="#33475b">
+</path>
+</marker>
+</defs>
+<rect width="1600" height="950" fill="#ffffff">
+</rect>
+<text x="40" y="50" font-size="30" font-weight="700" fill="#1b2430" text-anchor="start">Four failures, caused on purpose and repaired</text>
+<text x="40" y="78" font-size="17" font-weight="400" fill="#4a5866" text-anchor="start">An observer pod called the app through its Service every second. Its counts are samples, not an availability figure.</text>
+<rect x="40" y="112" width="1520" height="178" rx="6" fill="#f2f8fd" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<text x="56" y="137" font-size="16" font-weight="700" fill="#1d5aa3" text-anchor="start">1. A release that never becomes ready</text>
+<text x="56" y="157" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">INC-001, 12 September 2026</text>
+<rect x="1431" y="124" width="115" height="28" rx="6" fill="#fff" stroke="#2f6fbd" stroke-width="1.5">
+</rect>
+<text x="1488.5" y="143" font-size="14.5" font-weight="700" fill="#1d5aa3" text-anchor="middle">EC2 workers</text>
+<rect x="40" y="306" width="1520" height="178" rx="6" fill="#f2f8fd" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<text x="56" y="331" font-size="16" font-weight="700" fill="#1d5aa3" text-anchor="start">2. Healthy pods, but nobody can reach them</text>
+<text x="56" y="351" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">INC-002, 12 September 2026</text>
+<rect x="1431" y="318" width="115" height="28" rx="6" fill="#fff" stroke="#2f6fbd" stroke-width="1.5">
+</rect>
+<text x="1488.5" y="337" font-size="14.5" font-weight="700" fill="#1d5aa3" text-anchor="middle">EC2 workers</text>
+<rect x="40" y="500" width="1520" height="178" rx="6" fill="#f2f8fd" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<text x="56" y="525" font-size="16" font-weight="700" fill="#1d5aa3" text-anchor="start">3. Taking a worker out of service</text>
+<text x="56" y="545" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">INC-003, 12 September 2026</text>
+<rect x="1431" y="512" width="115" height="28" rx="6" fill="#fff" stroke="#2f6fbd" stroke-width="1.5">
+</rect>
+<text x="1488.5" y="531" font-size="14.5" font-weight="700" fill="#1d5aa3" text-anchor="middle">EC2 workers</text>
+<rect x="40" y="694" width="1520" height="178" rx="6" fill="#f7f4fc" stroke="#7d63b8" stroke-width="2">
+</rect>
+<text x="56" y="719" font-size="16" font-weight="700" fill="#5b419b" text-anchor="start">4. A pod that no Fargate profile accepts</text>
+<text x="56" y="739" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">INC-004, 18 September 2026</text>
+<rect x="1463" y="706" width="83" height="28" rx="6" fill="#fff" stroke="#7d63b8" stroke-width="1.5">
+</rect>
+<text x="1504.5" y="725" font-size="14.5" font-weight="700" fill="#5b419b" text-anchor="middle">Fargate</text>
+<path d="M390,225L443,225" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M773,225L826,225" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1156,225L1209,225" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M390,419L443,419" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M773,419L826,419" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1156,419L1209,419" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M390,613L443,613" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M773,613L826,613" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1156,613L1209,613" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M390,807L443,807" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M773,807L826,807" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<path d="M1156,807L1209,807" fill="none" stroke="#33475b" stroke-width="2.2" marker-end="url(#m-request)">
+</path>
+<rect x="60" y="176" width="330" height="98" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="75" y="212" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Wrong health check</text>
+<text x="75" y="233" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the new version answers</text>
+<text x="75" y="252" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">its readiness check with 404</text>
+<rect x="443" y="176" width="330" height="98" rx="6" fill="#fff9e0" stroke="#a37a00" stroke-width="2.2">
+</rect>
+<text x="458" y="212" font-size="16.5" font-weight="700" fill="#7a5b00" text-anchor="start">Release stuck</text>
+<text x="458" y="233" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">1 new pod not ready, 2 old pods</text>
+<text x="458" y="252" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">serving: 439 OK, 0 failed</text>
+<rect x="826" y="176" width="330" height="98" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<text x="841" y="212" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Warning event</text>
+<text x="841" y="233" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">kubectl get events shows</text>
+<text x="841" y="252" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">"Readiness probe failed", 404</text>
+<rect x="1209" y="176" width="330" height="98" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1224" y="212" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Roll back</text>
+<text x="1224" y="233" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">kubectl rollout undo, then</text>
+<text x="1224" y="252" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">two ready pods and /readyz</text>
+<rect x="60" y="370" width="330" height="98" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="75" y="406" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Wrong Service selector</text>
+<text x="75" y="427" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">it looks for a label</text>
+<text x="75" y="446" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">that no pod has</text>
+<rect x="443" y="370" width="330" height="98" rx="6" fill="#fff9e0" stroke="#a37a00" stroke-width="2.2">
+</rect>
+<text x="458" y="406" font-size="16.5" font-weight="700" fill="#7a5b00" text-anchor="start">Connection refused</text>
+<text x="458" y="427" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">failed samples from 08:21:30</text>
+<text x="458" y="446" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">until 08:24:39 UTC</text>
+<rect x="826" y="370" width="330" height="98" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<text x="841" y="406" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Empty endpoint list</text>
+<text x="841" y="427" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">both pods are ready, but the</text>
+<text x="841" y="446" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">Service points at none of them</text>
+<rect x="1209" y="370" width="330" height="98" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1224" y="406" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Restore the selector</text>
+<text x="1224" y="427" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">two endpoints come back and</text>
+<text x="1224" y="446" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">requests succeed again</text>
+<rect x="60" y="564" width="330" height="98" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="75" y="600" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Worker drained</text>
+<text x="75" y="621" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">both app pods were running</text>
+<text x="75" y="640" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">on that same worker</text>
+<rect x="443" y="564" width="330" height="98" rx="6" fill="#fff9e0" stroke="#a37a00" stroke-width="2.2">
+</rect>
+<text x="458" y="600" font-size="16.5" font-weight="700" fill="#7a5b00" text-anchor="start">One eviction refused</text>
+<text x="458" y="621" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the drain waits and retries,</text>
+<text x="458" y="640" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">339 samples OK, 0 failed</text>
+<rect x="826" y="564" width="330" height="98" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<text x="841" y="600" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Disruption budget</text>
+<text x="841" y="621" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">evicting both pods at once</text>
+<text x="841" y="640" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">would break its minimum</text>
+<rect x="1209" y="564" width="330" height="98" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1224" y="600" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Drain completes</text>
+<text x="1224" y="621" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">new pods run on the other worker,</text>
+<text x="1224" y="640" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the drained one is used again</text>
+<rect x="60" y="758" width="330" height="98" rx="6" fill="#fdeceb" stroke="#b3261b" stroke-width="2.2">
+</rect>
+<text x="75" y="794" font-size="16.5" font-weight="700" fill="#a01f15" text-anchor="start">Label changed</text>
+<text x="75" y="815" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">compute=unmatched, but the</text>
+<text x="75" y="834" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">profile wants compute=lab</text>
+<rect x="443" y="758" width="330" height="98" rx="6" fill="#fff9e0" stroke="#a37a00" stroke-width="2.2">
+</rect>
+<text x="458" y="794" font-size="16.5" font-weight="700" fill="#7a5b00" text-anchor="start">Release times out</text>
+<text x="458" y="815" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">no new pod after 60 seconds,</text>
+<text x="458" y="834" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">traffic not recorded meanwhile</text>
+<rect x="826" y="758" width="330" height="98" rx="6" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2.2">
+</rect>
+<text x="841" y="794" font-size="16.5" font-weight="700" fill="#1d5aa3" text-anchor="start">Scheduling event</text>
+<text x="841" y="815" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">"FailedScheduling" fits, but does</text>
+<text x="841" y="834" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">not name the profile</text>
+<rect x="1209" y="758" width="330" height="98" rx="6" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2.2">
+</rect>
+<text x="1224" y="794" font-size="16.5" font-weight="700" fill="#22641f" text-anchor="start">Restore the label</text>
+<text x="1224" y="815" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">the release completes with</text>
+<text x="1224" y="834" font-size="14.5" font-weight="400" fill="#4a5866" text-anchor="start">two ready pods</text>
+<rect x="40" y="910" width="30" height="20" rx="5" fill="#fdeceb" stroke="#b3261b" stroke-width="2">
+</rect>
+<text x="81" y="925" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Broken on purpose</text>
+<rect x="244.2" y="910" width="30" height="20" rx="5" fill="#fff9e0" stroke="#a37a00" stroke-width="2">
+</rect>
+<text x="285.2" y="925" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">What it looked like</text>
+<rect x="463.6" y="910" width="30" height="20" rx="5" fill="#e8f1fb" stroke="#2f6fbd" stroke-width="2">
+</rect>
+<text x="504.6" y="925" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">The clue</text>
+<rect x="599.4000000000001" y="910" width="30" height="20" rx="5" fill="#e2f2e0" stroke="#2c7a2c" stroke-width="2">
+</rect>
+<text x="640.4000000000001" y="925" font-size="14.5" font-weight="400" fill="#1b2430" text-anchor="start">Repair and result</text>
+</svg>
