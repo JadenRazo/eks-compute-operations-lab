@@ -1,64 +1,73 @@
 # EKS Compute Operations Lab
 
-I built an AWS lab through the console and eksctl, ran the same Kubernetes workload on **EC2 and Fargate**, and adopted the retained infrastructure into **Terraform**. The focus was operating the environment: diagnose failures, test access boundaries, recover, and verify the result. Both EKS clusters were deleted after the exercises; this repository preserves the configuration and evidence.
+One small Kubernetes app, run first on Amazon EKS with EC2 workers and then on EKS with Fargate. I broke it on purpose, repaired it, tested who can reach what, and moved the network that I had built by hand into Terraform.
 
-## What I demonstrated
+[![Four failures caused on purpose, with the clue and the repair for each](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/incidents.png)](docs/diagrams/incidents.svg)
 
-| Skill | Result | Explore the evidence |
-| --- | --- | --- |
-| Kubernetes operations | Investigated four controlled failures, including a Service with healthy Pods but no endpoints and a Fargate profile mismatch. | [Service failure and recovery](docs/incidents/INC-002-service-selector-mismatch.md) · [Fargate recovery](docs/incidents/INC-004-fargate-profile-mismatch.md) |
-| AWS and Kubernetes access control | Restricted reader access and removed an unnecessary S3 read permission while preserving the required read. | [S3 before/after audit](docs/audits/workload-s3-access.md) · [reader audit](docs/audits/reader-access.md) |
-| Adopting infrastructure as code | Imported 23 existing network and backend resources; subsequent plans reported no changes. | [Terraform adoption](docs/architecture/terraform-adoption.md) · [IAM import result](docs/screenshots/35-bootstrap-iam-import-verified.png) |
+## At a glance
 
-For a quick review, follow the [Service incident](docs/incidents/INC-002-service-selector-mismatch.md), the [workload access audit](docs/audits/workload-s3-access.md), and the [Terraform adoption case study](docs/architecture/terraform-adoption.md). Each links the change, observation, and evidence. [Browse all screenshots](docs/screenshots/README.md).
+- **Four failures, caused and repaired.** Each has a [written report](docs/incidents/) with screenshots.
+- **Two identities, tested for what they must not do.** One test found a pod with too much S3 access, and that access was removed.
+- **23 hand-built resources adopted into Terraform.** The import plans had nothing to add, change or destroy.
+- **Status: finished.** The exercises ran in September 2026. Both clusters are deleted, and this repository keeps the configuration and the evidence.
 
-## How I built it
-
-| Tool | Responsibility |
-| --- | --- |
-| AWS console | Initial network, S3, and IAM configuration |
-| eksctl | Sequential EC2-backed and Fargate EKS clusters |
-| Kubernetes + Kustomize | Application, health probes, access controls, observer, and Fargate overlay |
-| Terraform | Adoption of the retained network, state bucket configuration, and backend IAM resources |
-
-The `inventory-status` workload serves synthetic data through an internal ClusterIP Service. It has two replicas, pinned container images, non-root execution, health probes, and a PodDisruptionBudget. A separate observer records timestamped request results.
-
-## EC2 and Fargate in this lab
-
-| Area | Managed EC2 nodes | Fargate |
-| --- | --- | --- |
-| Compute configuration | Two `t3.medium` workers in private subnets | Profiles select system and application Pods |
-| Application configuration | Shared base with a soft zone-spread preference | Overlay removes that preference and matches resource requests to limits |
-| Operational exercise | Drain a worker while respecting the disruption budget | Recover a rollout whose Pod label no longer matches its profile |
-| Workload identity | Dedicated IRSA role for the S3 audit | Separate IRSA role with the same restricted policy |
-
-This comparison covers configuration and operational behavior. Performance benchmarking and a verified cost comparison were outside the completed work.
-
-## Failure exercises
-
-| Controlled fault | Observed result | Lesson |
-| --- | --- | --- |
-| [Readiness failure](docs/incidents/INC-001-readiness-probe-failure.md) | New Pod unready; rollback completed; saved observer snapshots had no failures. | Check rollout progress and request availability separately. |
-| [Service selector mismatch](docs/incidents/INC-002-service-selector-mismatch.md) | Healthy Pods, empty Service endpoints, failed requests; restoring the selector recovered access. | Pod health alone does not prove a working Service. |
-| [Node drain and PDB](docs/incidents/INC-003-node-drain-pdb.md) | Eviction temporarily rejected; drain completed; worker uncordoned. | Verify replacement capacity and replica placement during maintenance. |
-| [Fargate profile mismatch](docs/incidents/INC-004-fargate-profile-mismatch.md) | Rollout timed out; restoring the matching label completed it. | Profile eligibility is part of deployment correctness. |
-
-Reports distinguish screenshots, retained logs, and summaries. Sampled requests and exercise intervals are not availability guarantees or exact outage durations.
+Short on time? Read the [Service incident](docs/incidents/INC-002-service-selector-mismatch.md), the [workload access audit](docs/audits/workload-s3-access.md) and the [Terraform adoption](docs/architecture/terraform-adoption.md). Each one links the change, what was seen and the evidence.
 
 ## Architecture
 
-The clusters ran in separate phases and were later deleted. The deployment diagram shows those historical environments; the Terraform diagram shows retained infrastructure.
+[![The EC2 phase and the Fargate phase inside one VPC, with subnets, workers and outbound traffic](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/architecture.png)](docs/diagrams/architecture.svg)
 
-![Historical EKS deployment phases, networking, and workload identity](docs/diagrams/eks-compute-architecture.svg)
+The two clusters ran one after the other in the same network. The picture shows both phases as they were.
 
-<details>
-<summary>View Terraform ownership and state access</summary>
+| Part | Job |
+| --- | --- |
+| `inventory-status` app | Two copies that serve made-up data. Pinned images, no root user, health checks and a disruption budget |
+| Observer | Calls the app through its internal Service every second and records each result |
+| Operations host (OpsBox) | A separate EC2 machine that ran eksctl, kubectl and Terraform |
+| eksctl | Created both clusters, one after the other |
+| Kubernetes and Kustomize | One shared set of manifests, with a small overlay for Fargate |
+| Terraform | Took over the network, the state bucket and the state access after they were built in the AWS console |
 
-![Terraform roots, backend access, and retained infrastructure](docs/diagrams/terraform-state-architecture.svg)
+[More about each picture](docs/diagrams/README.md)
 
-</details>
+### EC2 and Fargate in this lab
 
-[Diagram explanations and editable source](docs/diagrams/README.md)
+| Area | EC2 workers | Fargate |
+| --- | --- | --- |
+| Compute | Two `t3.medium` workers in private subnets | Profiles pick the system pods and the app pods |
+| App settings | Prefers to spread the pods over the zones | Overlay removes that preference and sets requests equal to limits |
+| Exercise | Take a worker out of service without breaking the disruption budget | Recover a release whose pod label no longer matches the profile |
+| S3 access of the audit pod | Its own IAM role | A separate role with the same narrow policy |
+
+This compares setup and daily operation. Speed was not measured, and a cost comparison was not completed.
+
+## Failure exercises
+
+| What I broke | What happened | Lesson |
+| --- | --- | --- |
+| [Readiness check](docs/incidents/INC-001-readiness-probe-failure.md) | The new pod never became ready. The old pods kept serving, and the saved request samples had no failures. A rollback repaired it. | Check the release and the requests separately. |
+| [Service selector](docs/incidents/INC-002-service-selector-mismatch.md) | The pods were healthy, but the Service had no endpoints and requests failed. Restoring the selector repaired it. | Healthy pods do not prove a working Service. |
+| [Worker drain](docs/incidents/INC-003-node-drain-pdb.md) | One eviction was refused for a while, then the drain completed and the worker was put back into use. | Check spare room and where the copies run before maintenance. |
+| [Fargate profile](docs/incidents/INC-004-fargate-profile-mismatch.md) | The release timed out. Restoring the matching label completed it. | The pod label is part of a correct deployment. |
+
+The reports say which facts come from a screenshot, a saved log or a summary. The request counts are samples, not an availability guarantee, and the exercise times are not exact outage lengths.
+
+## Who can do what
+
+[![A pod and an operator, each with one allowed action and two refused ones](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/access.png)](docs/diagrams/access.svg)
+
+1. The audit pod gets a short-lived IAM role through its service account. No AWS key is stored in the cluster.
+2. The first test showed that the pod on EC2 could also read a folder it did not need. I removed that right and [ran the tests again](docs/audits/workload-s3-access.md): the needed read still worked, the other read was refused.
+3. The [same tests on Fargate](docs/audits/fargate-workload-access.md) gave the same result with a separate role.
+4. The [reader role](docs/audits/reader-access.md) can list pods and read logs in one namespace. Secrets, other namespaces, commands and scaling were refused.
+
+## From the console to Terraform
+
+[![Five adoption steps, and the roles that reach the two Terraform state files](https://cdn.jsdelivr.net/gh/JadenRazo/eks-compute-operations-lab@49e7db9e26061d478d7f0b22d4eef0b59a717c7c/docs/diagrams/terraform-state.png)](docs/diagrams/terraform-state.svg)
+
+I built the network, the state bucket and its access in the AWS console first. Then I wrote matching Terraform code and imported 23 resources in small groups. After each import, a fresh plan reported no changes. That proves agreement for the imported resources, not for the whole account.
+
+[Read how the adoption was done](docs/architecture/terraform-adoption.md) · [Browse all screenshots](docs/screenshots/README.md)
 
 ## Further access and state checks
 
