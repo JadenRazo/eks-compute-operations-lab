@@ -1,0 +1,9 @@
+
+Error: Unsupported state file format
+
+The state file could not be parsed as JSON: syntax error at byte offset 2.
+
+Error: Unsupported state file format
+
+The state file does not have a "version" attribute, which is required to
+identify the format version.

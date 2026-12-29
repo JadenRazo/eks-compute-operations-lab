@@ -30,4 +30,4 @@ The initial attempt did not establish contention. Private records under `private
 
 Locking protects cooperating Terraform operations. An identity with sufficient S3 permissions can still modify state directly. [Backend permission checks](terraform-backend-access.md) cover that separate access boundary.
 
-Versioning was verified; restoring an earlier state version remains untested. A documented recovery rehearsal is the next step for demonstrating recoverability.
+Versioning was verified, and on 2026-12-05 an earlier version of the network state was restored twice in a [recovery drill](terraform-state-restore.md). That drill covers the network root only; its limits are listed there.
